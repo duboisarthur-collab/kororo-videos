@@ -543,7 +543,35 @@ def _graphique_hausse(D, o):
     D.line([(20, 52), (76, 14)], C["rouge"], 5); D.poly([(84, 8), (70, 11), (78, 22)], C["rouge"])
 
 
-DESSINS = dict(parchemin=_parchemin, livre=_livre, plume=_plume, calendrier=_calendrier, horloge=_horloge,
+def _clap(D, o):
+    """Clap de cinéma."""
+    D.rect(10, 40, 90, 90, (45, 45, 60), 4)
+    D.poly([(10, 24), (86, 8), (89, 22), (13, 38)], W_)
+    for x in (22, 42, 62):
+        D.poly([(x, 22 - (x - 10) * 0.21), (x + 9, 20 - (x - 10) * 0.21), (x + 14, 34 - (x - 10) * 0.21), (x + 5, 36 - (x - 10) * 0.21)], N, False)
+    D.line([(18, 58), (82, 58)], W_, 2); D.line([(18, 74), (82, 74)], W_, 2); D.line([(46, 58), (46, 90)], W_, 2)
+
+
+def _ticket(D, o):
+    """Place de cinéma."""
+    D.rect(6, 28, 94, 72, C["orange"], 5)
+    D.line([(68, 32), (68, 68)], W_, 2); D.text(38, 51, o.get("texte", "CINÉ")[:8], 16, W_)
+    D.ell(0, 42, 14, 58, W_); D.ell(86, 42, 100, 58, W_)
+
+
+def _marteau(D, o):
+    D.poly([(46, 34), (56, 34), (58, 94), (44, 94)], C["brun"])
+    D.rect(22, 12, 72, 36, C["gris"], 3); D.poly([(72, 14), (90, 22), (72, 32)], C["gris"])
+
+
+def _carotte(D, o):
+    D.poly([(46, 30), (30, 6), (46, 14), (50, 2), (56, 14), (72, 6), (56, 30)], C["vert"])
+    D.poly([(30, 34), (42, 27), (60, 27), (70, 34), (52, 97)], C["orange"])
+    D.line([(36, 46), (50, 46)], (190, 90, 10), 3); D.line([(50, 62), (60, 62)], (190, 90, 10), 3)
+
+
+DESSINS = dict(clap=_clap, ticket=_ticket, marteau=_marteau, carotte=_carotte,
+               parchemin=_parchemin, livre=_livre, plume=_plume, calendrier=_calendrier, horloge=_horloge,
                sablier=_sablier, frise=_frise, globe=_globe, carte_monde=_carte_monde, carte_france=_carte_france,
                bateau=_bateau, train=_train, avion=_avion, fusee=_fusee, planete=_planete, etoile=_etoile,
                loupe=_loupe, ampoule=_ampoule, engrenage=_engrenage, microscope=_microscope, fiole=_fiole,
