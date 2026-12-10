@@ -364,3 +364,27 @@ def carte(lignes, largeur=440, taille=40, bord=(40, 60, 120), titre=None, icone=
         d.text((xt, y), l, font=f, fill=NOIR)
         y += ht
     return im
+
+
+def controle_chevauchements(els, bas=1180, marge=6):
+    """Liste les problèmes de mise en page d'une séquence sans regarder d'image :
+    étiquettes ou cartes qui se chevauchent, sortent de l'écran ou passent sous
+    les sous-titres. Les superpositions voulues (croix) sont à ignorer."""
+    boites, pb = [], []
+    for n, e in enumerate(els):
+        e = getattr(e, "el", e)
+        if not isinstance(e, Element):
+            continue
+        bb = e.img.split()[-1].point(lambda v: 255 if v > 200 else 0).getbbox()
+        x0, y0 = e.x - e.img.width / 2, e.y - e.img.height / 2
+        boites.append((n, "image", x0 + bb[0], y0 + bb[1], x0 + bb[2], y0 + bb[3]))
+        if e.lab:
+            lx = min(max(e.x - e.lab.width / 2, 12), W - 12 - e.lab.width)
+            boites.append((n, "label", lx, e.y + e.label_dy, lx + e.lab.width, e.y + e.label_dy + e.lab.height))
+    for i, a in enumerate(boites):
+        if a[2] < 0 or a[4] > W or a[5] > bas or a[3] < 260:
+            pb.append(("hors zone", a[0], a[1], [int(v) for v in a[2:]]))
+        for b in boites[i + 1:]:
+            if a[0] != b[0] and min(a[4], b[4]) - max(a[2], b[2]) > marge and min(a[5], b[5]) - max(a[3], b[3]) > marge:
+                pb.append(("chevauchement", a[:2], b[:2]))
+    return pb

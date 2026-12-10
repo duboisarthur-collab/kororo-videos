@@ -522,6 +522,27 @@ def _carte_presse(D, o):
         D.line([(48, y), (82, y)], C["gris"], 3)
 
 
+def _bouclier(D, o):
+    """Bouclier avec un enfant (protection)."""
+    D.poly([(50, 4), (88, 18), (84, 60), (50, 96), (16, 60), (12, 18)], C["bleu"])
+    D.ell(38, 22, 62, 46, W_); D.poly([(30, 76), (34, 54), (42, 48), (58, 48), (66, 54), (70, 76)], W_)
+
+
+def _croix(D, o):
+    """Croix rouge (refus, désaccord, pas de vote)."""
+    for a, b in (((18, 18), (82, 82)), ((82, 18), (18, 82))):
+        D.line([a, b], N, 24)
+    for a, b in (((20, 20), (80, 80)), ((80, 20), (20, 80))):
+        D.line([a, b], C["rouge"], 16)
+
+
+def _graphique_hausse(D, o):
+    D.line([(10, 8), (10, 90), (92, 90)], N, 4)
+    for i, h in enumerate((24, 36, 48, 60)):
+        D.rect(18 + i * 18, 88 - h, 30 + i * 18, 88, C["orange"], 2)
+    D.line([(20, 52), (76, 14)], C["rouge"], 5); D.poly([(84, 8), (70, 11), (78, 22)], C["rouge"])
+
+
 DESSINS = dict(parchemin=_parchemin, livre=_livre, plume=_plume, calendrier=_calendrier, horloge=_horloge,
                sablier=_sablier, frise=_frise, globe=_globe, carte_monde=_carte_monde, carte_france=_carte_france,
                bateau=_bateau, train=_train, avion=_avion, fusee=_fusee, planete=_planete, etoile=_etoile,
@@ -536,7 +557,8 @@ DESSINS = dict(parchemin=_parchemin, livre=_livre, plume=_plume, calendrier=_cal
                billet=_billet, cadenas=_cadenas, document_tampon=_document_tampon, megaphone=_megaphone,
                pancarte=_pancarte, constitution=_constitution, micro=_micro, gerbe=_gerbe, bougie=_bougie,
                drapeau=_drapeau, porte=_porte, retraite=_retraite, graphique_baisse=_graphique_baisse,
-               carte_presse=_carte_presse)
+               carte_presse=_carte_presse,
+               bouclier=_bouclier, croix=_croix, graphique_hausse=_graphique_hausse)
 NOMS = sorted(DESSINS)
 
 
