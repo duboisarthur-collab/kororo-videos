@@ -570,7 +570,16 @@ def _carotte(D, o):
     D.line([(36, 46), (50, 46)], (190, 90, 10), 3); D.line([(50, 62), (60, 62)], (190, 90, 10), 3)
 
 
-DESSINS = dict(clap=_clap, ticket=_ticket, marteau=_marteau, carotte=_carotte,
+def _tasse(D, o):
+    """Tasse de café fumante."""
+    D.line([(38, 8), (34, 18), (40, 28)], C["gris"], 4); D.line([(56, 8), (52, 18), (58, 28)], C["gris"], 4)
+    D.arc((66, 44, 92, 70), 270, 90, N, 7)
+    D.arc((66, 44, 92, 70), 270, 90, o.get("couleur", C["rouge"]), 4)
+    D.poly([(16, 36), (78, 36), (72, 86), (22, 86)], o.get("couleur", C["rouge"]))
+    D.rect(8, 86, 86, 94, W_, 4)
+
+
+DESSINS = dict(tasse=_tasse, clap=_clap, ticket=_ticket, marteau=_marteau, carotte=_carotte,
                parchemin=_parchemin, livre=_livre, plume=_plume, calendrier=_calendrier, horloge=_horloge,
                sablier=_sablier, frise=_frise, globe=_globe, carte_monde=_carte_monde, carte_france=_carte_france,
                bateau=_bateau, train=_train, avion=_avion, fusee=_fusee, planete=_planete, etoile=_etoile,

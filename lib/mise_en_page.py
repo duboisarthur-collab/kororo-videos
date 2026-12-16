@@ -1,7 +1,7 @@
 """Mise en page des séquences Kororo : zone d'illustration 1080x1500, bandeau de
 repère, mot-clé, éléments étiquetés animés, flèches, filigrane, zoom lent,
 sous-titres mot par mot, assemblage de l'image complète 1080x1920."""
-import math
+import math, re
 from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import symboles as S
@@ -243,10 +243,13 @@ def grouper(mots, taille=58, max_w=930, max_lignes=2):
         return [[list(range(n))]]
     # deux lignes équilibrées si possible
     best = None
+    # jamais de retour à la ligne juste après un nombre (« 2 / mai », « 18 / avril »)
+    colle = lambda c: bool(re.fullmatch(r"\d+(er|e)?", mots[c - 1][0]))
     for c in range(1, n):
         a, b = larg(range(c)), larg(range(c, n))
-        if a <= max_w and b <= max_w and (best is None or max(a, b) < best[0]):
-            best = (max(a, b), c)
+        cout = max(a, b) + (10000 if colle(c) else 0)
+        if a <= max_w and b <= max_w and (best is None or cout < best[0]):
+            best = (cout, c)
     if best:
         return [[list(range(best[1])), list(range(best[1], n))]]
     groupes, lignes, cur = [], [], []

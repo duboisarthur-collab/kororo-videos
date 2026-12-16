@@ -41,14 +41,15 @@ séquence + image d'aperçu + rendu). Mettre des espaces insécables dans
   document_tampon(texte), megaphone, pancarte(texte), constitution, micro, gerbe,
   bougie, drapeau, porte, retraite, graphique_baisse, carte_presse, colonnes,
   carte_france, calendrier(jour, mois), horloge, sablier, loupe, silhouette, journal(titre), bouclier (enfant protégé),
-  croix (refus), graphique_hausse, clap et ticket(texte) (cinéma), marteau (travaux), carotte (blague)...
+  croix (refus), graphique_hausse, clap et ticket(texte) (cinéma), marteau (travaux), carotte (blague), tasse (café)...
+  document_tampon : texte limité à 6 lettres.
 
 ## mise_en_page.py
 - `PARTIES` (INTRO, F1, F2, F3, FIN : fond doux, couleur des pastilles), `ETIQUETTES` (POURQUOI, CONSEQUENCES, SUITE, DEBAT).
 - `fond_scene(partie, "FAIT 1/3", filigrane, mot_cle, mots_jaunes, etiquette)` : zone 1080x1500 statique.
 - `Element(img, x, y, label, t0, effet)`, `Fleche(x0,y0,x1,y1,t0)`, `Texte(...)` : objets animés, `.dessiner(im, t)`.
 - `carte(lignes, largeur, taille, bord, titre, icone)` : carte blanche (qui ? combien ? quand ?).
-- `etiquette(texte)`, `zoom(im, p)` (3 %), `dessiner_sous_titres(img, mots, t)` (mot courant jaune).
+- `etiquette(texte)`, `zoom(im, p)` (3 %), `dessiner_sous_titres(img, mots, t)` (mot courant jaune, jamais de retour à la ligne juste après un nombre : « 2 / mai »).
 - `image_complete(illu, edition, date, t_global, bouche, mots_seq, t_seq)` : image 1080x1920.
 - `controle_chevauchements(elements)` : liste les étiquettes ou cartes qui se touchent ou débordent, à lancer sur toutes les séquences avant le rendu.
 - Grille conseillée : centres x=280/800, y=540/950, mot-clé y=200. Contenu important au-dessus de y=1150.
