@@ -41,7 +41,8 @@ séquence + image d'aperçu + rendu). Mettre des espaces insécables dans
   document_tampon(texte), megaphone, pancarte(texte), constitution, micro, gerbe,
   bougie, drapeau, porte, retraite, graphique_baisse, carte_presse, colonnes,
   carte_france, calendrier(jour, mois), horloge, sablier, loupe, silhouette, journal(titre), bouclier (enfant protégé),
-  croix (refus), graphique_hausse, clap et ticket(texte) (cinéma), marteau (travaux), carotte (blague), tasse (café)...
+  croix (refus), graphique_hausse, clap et ticket(texte) (cinéma), marteau (travaux), carotte (blague), tasse (café),
+  telephone (réseaux sociaux), voiture, peage (barrière), panneau_autoroute, radiateur (logement mal isolé)...
   document_tampon : texte limité à 6 lettres.
 
 ## mise_en_page.py
@@ -63,3 +64,5 @@ lire ses images avec `lire_video` et coller par-dessus le haut (0 à 300 px) de
 `fond_scene(...)` pour le bandeau et le mot-clé.
 Dans Manim, un Text Poppins de font_size 36 fait environ 31 px de large par lettre : 30 lettres = 940 px, taille 27 pour 37 lettres.
 Dans Manim, garder le contenu entre y=285 et y=1150 px : au-dessus, il passe sous le bandeau et le mot-clé collés par-dessus.
+
+Manim : une séquence très courte (moins de 2 s) demande des animations de 0,4 à 0,6 s, sinon la dernière arrive après la fin.

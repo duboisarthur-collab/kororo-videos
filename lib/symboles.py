@@ -579,7 +579,56 @@ def _tasse(D, o):
     D.rect(8, 86, 86, 94, W_, 4)
 
 
-DESSINS = dict(tasse=_tasse, clap=_clap, ticket=_ticket, marteau=_marteau, carotte=_carotte,
+def _telephone(D, o):
+    """Smartphone avec écran (appli de réseau social générique)."""
+    D.rect(26, 4, 74, 96, (45, 45, 60), 9)
+    D.rect(31, 12, 69, 84, o.get("couleur", C["ciel"]), 3, False)
+    for y in (20, 40, 60):
+        D.rect(35, y, 65, y + 15, W_, 2, False); D.ell(37, y + 3, 46, y + 12, C["rose"], False)
+    D.ell(45, 87, 55, 93, C["gris"], False)
+
+
+def _voiture(D, o):
+    """Voiture vue de côté."""
+    col = o.get("couleur", C["bleu"])
+    D.poly([(8, 66), (12, 50), (30, 46), (40, 30), (70, 30), (82, 46), (92, 50), (94, 66)], col)
+    D.poly([(44, 35), (66, 35), (74, 46), (38, 46)], C["ciel"])
+    D.line([(56, 35), (56, 46)], N, 3)
+    D.ell(18, 58, 38, 78, (45, 45, 60)); D.ell(64, 58, 84, 78, (45, 45, 60))
+    D.ell(24, 64, 32, 72, C["gris"], False); D.ell(70, 64, 78, 72, C["gris"], False)
+
+
+def _peage(D, o):
+    """Barrière de péage : cabine et barre rayée."""
+    D.rect(6, 30, 34, 92, C["creme"], 3); D.rect(10, 38, 30, 56, C["ciel"], 2)
+    D.rect(2, 22, 38, 32, C["orange"], 2)
+    D.rect(34, 52, 96, 62, W_, 2)
+    for x in (42, 58, 74, 88):
+        D.rect(x, 53, x + 7, 61, C["rouge"], 0, False)
+    D.rect(30, 48, 40, 92, C["gris"], 2)
+
+
+def _panneau_autoroute(D, o):
+    """Panneau bleu générique avec une route en perspective."""
+    D.rect(8, 8, 92, 78, C["bleu"], 8)
+    D.poly([(30, 70), (44, 22), (56, 22), (70, 70)], W_)
+    D.line([(50, 28), (50, 36)], C["bleu"], 3); D.line([(50, 44), (50, 54)], C["bleu"], 3); D.line([(50, 60), (50, 68)], C["bleu"], 3)
+    D.rect(46, 78, 54, 96, C["gris"], 1)
+
+
+def _radiateur(D, o):
+    """Radiateur avec flocon : logement mal isolé."""
+    D.rect(10, 40, 90, 90, C["creme"], 6)
+    for x in (22, 38, 54, 70):
+        D.rect(x, 46, x + 10, 84, W_, 3)
+    c = C["ciel"]
+    for a in (0, 60, 120):
+        r = math.radians(a)
+        D.line([(50 - 22 * math.cos(r), 20 - 16 * math.sin(r)), (50 + 22 * math.cos(r), 20 + 16 * math.sin(r))], c, 5)
+
+
+DESSINS = dict(telephone=_telephone, voiture=_voiture, peage=_peage,
+               panneau_autoroute=_panneau_autoroute, radiateur=_radiateur, tasse=_tasse, clap=_clap, ticket=_ticket, marteau=_marteau, carotte=_carotte,
                parchemin=_parchemin, livre=_livre, plume=_plume, calendrier=_calendrier, horloge=_horloge,
                sablier=_sablier, frise=_frise, globe=_globe, carte_monde=_carte_monde, carte_france=_carte_france,
                bateau=_bateau, train=_train, avion=_avion, fusee=_fusee, planete=_planete, etoile=_etoile,
