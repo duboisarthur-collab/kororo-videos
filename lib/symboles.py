@@ -627,7 +627,25 @@ def _radiateur(D, o):
         D.line([(50 - 22 * math.cos(r), 20 - 16 * math.sin(r)), (50 + 22 * math.cos(r), 20 + 16 * math.sin(r))], c, 5)
 
 
-DESSINS = dict(telephone=_telephone, voiture=_voiture, peage=_peage,
+def _panneau_solaire(D, o):
+    """Panneau solaire incliné sur pied, cellules bleues."""
+    D.poly([(14, 30), (86, 30), (94, 70), (6, 70)], (40, 70, 140))
+    for i in range(1, 4):
+        x0 = 14 + i * 18; x1 = 6 + i * 22
+        D.line([(x0, 30), (x1, 70)], C["ciel"], 2.2)
+    D.line([(10, 50), (90, 50)], C["ciel"], 2.2)
+    D.rect(46, 70, 54, 90, C["gris"], 1); D.rect(32, 88, 68, 95, C["gris"], 2)
+
+
+def _soleil(D, o):
+    """Soleil simple à rayons."""
+    for a in range(0, 360, 45):
+        r = math.radians(a)
+        D.line([(50 + 30 * math.cos(r), 50 + 30 * math.sin(r)), (50 + 45 * math.cos(r), 50 + 45 * math.sin(r))], C["orange"], 6)
+    D.ell(24, 24, 76, 76, C["jaune"])
+
+
+DESSINS = dict(panneau_solaire=_panneau_solaire, soleil=_soleil, telephone=_telephone, voiture=_voiture, peage=_peage,
                panneau_autoroute=_panneau_autoroute, radiateur=_radiateur, tasse=_tasse, clap=_clap, ticket=_ticket, marteau=_marteau, carotte=_carotte,
                parchemin=_parchemin, livre=_livre, plume=_plume, calendrier=_calendrier, horloge=_horloge,
                sablier=_sablier, frise=_frise, globe=_globe, carte_monde=_carte_monde, carte_france=_carte_france,

@@ -42,7 +42,8 @@ séquence + image d'aperçu + rendu). Mettre des espaces insécables dans
   bougie, drapeau, porte, retraite, graphique_baisse, carte_presse, colonnes,
   carte_france, calendrier(jour, mois), horloge, sablier, loupe, silhouette, journal(titre), bouclier (enfant protégé),
   croix (refus), graphique_hausse, clap et ticket(texte) (cinéma), marteau (travaux), carotte (blague), tasse (café),
-  telephone (réseaux sociaux), voiture, peage (barrière), panneau_autoroute, radiateur (logement mal isolé)...
+  telephone (réseaux sociaux), voiture, peage (barrière), panneau_autoroute, radiateur (logement mal isolé),
+  panneau_solaire, soleil...
   document_tampon : texte limité à 6 lettres.
 
 ## mise_en_page.py
