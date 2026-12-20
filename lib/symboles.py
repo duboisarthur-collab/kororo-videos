@@ -645,7 +645,44 @@ def _soleil(D, o):
     D.ell(24, 24, 76, 76, C["jaune"])
 
 
-DESSINS = dict(panneau_solaire=_panneau_solaire, soleil=_soleil, telephone=_telephone, voiture=_voiture, peage=_peage,
+def _gelule(D, o):
+    """Gélule de médicament (deux couleurs), en biais."""
+    import math as m
+    a = m.radians(-35)
+    def pt(x, y):
+        return (50 + x * m.cos(a) - y * m.sin(a), 50 + x * m.sin(a) + y * m.cos(a))
+    for x0, x1, col in ((-25, 0, o.get("couleur", C["rouge"])), (0, 25, W_)):
+        pts = [pt(x0, -15), pt(x1, -15), pt(x1, 15), pt(x0, 15)]
+        D.poly(pts, col, False)
+    for cx, col in ((-25, o.get("couleur", C["rouge"])), (25, W_)):
+        c = pt(cx, 0)
+        D.ell(c[0] - 15, c[1] - 15, c[0] + 15, c[1] + 15, col, False)
+    q = [pt(-25, -15), pt(25, -15)]; D.line(q, N, 3.2)
+    q = [pt(-25, 15), pt(25, 15)]; D.line(q, N, 3.2)
+    for cx, a0 in ((-25, 90), (25, -90)):
+        c = pt(cx, 0)
+        D.arc((c[0] - 15, c[1] - 15, c[0] + 15, c[1] + 15), a0 - 35, a0 + 180 - 35, N, 3.2)
+    D.line([pt(0, -15), pt(0, 15)], N, 3)
+
+
+def _dent(D, o):
+    """Dent molaire blanche."""
+    D.poly([(20, 22), (34, 12), (50, 18), (66, 12), (80, 22), (82, 44), (74, 62), (70, 90), (60, 92), (54, 70),
+            (46, 70), (40, 92), (30, 90), (26, 62), (18, 44)], W_)
+    D.arc((34, 24, 66, 40), 200, 340, C["gris"], 3)
+
+
+def _ambulance(D, o):
+    """Camionnette blanche avec croix."""
+    D.rect(6, 34, 66, 78, W_, 4); D.poly([(66, 44), (84, 44), (94, 60), (94, 78), (66, 78)], W_)
+    D.rect(70, 48, 84, 60, C["ciel"], 2)
+    D.rect(30, 46, 38, 70, C["rouge"], 1, False); D.rect(22, 54, 46, 62, C["rouge"], 1, False)
+    D.rect(30, 26, 42, 34, C["bleu"], 2)
+    for x in (24, 76):
+        D.ell(x - 9, 70, x + 9, 88, N, False); D.ell(x - 4, 75, x + 4, 83, C["gris"], False)
+
+
+DESSINS = dict(gelule=_gelule, dent=_dent, ambulance=_ambulance, panneau_solaire=_panneau_solaire, soleil=_soleil, telephone=_telephone, voiture=_voiture, peage=_peage,
                panneau_autoroute=_panneau_autoroute, radiateur=_radiateur, tasse=_tasse, clap=_clap, ticket=_ticket, marteau=_marteau, carotte=_carotte,
                parchemin=_parchemin, livre=_livre, plume=_plume, calendrier=_calendrier, horloge=_horloge,
                sablier=_sablier, frise=_frise, globe=_globe, carte_monde=_carte_monde, carte_france=_carte_france,
