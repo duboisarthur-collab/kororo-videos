@@ -43,7 +43,7 @@ séquence + image d'aperçu + rendu). Mettre des espaces insécables dans
   carte_france, calendrier(jour, mois), horloge, sablier, loupe, silhouette, journal(titre), bouclier (enfant protégé),
   croix (refus), graphique_hausse, clap et ticket(texte) (cinéma), marteau (travaux), carotte (blague), tasse (café),
   telephone (réseaux sociaux), voiture, peage (barrière), panneau_autoroute, radiateur (logement mal isolé),
-  panneau_solaire, soleil, gelule (médicament), dent (dentiste), ambulance (transport sanitaire)...
+  panneau_solaire, soleil, gelule (médicament), dent (dentiste), ambulance (transport sanitaire), magasin (commerces), colombe (dialogue, diplomatie)...
   document_tampon : texte limité à 6 lettres.
 
 ## mise_en_page.py
@@ -69,3 +69,5 @@ Dans Manim, garder le contenu entre y=285 et y=1150 px : au-dessus, il passe sou
 Manim : une séquence très courte (moins de 2 s) demande des animations de 0,4 à 0,6 s, sinon la dernière arrive après la fin.
 
 Manim : ne pas compter le temps avec un updater dt sur camera.frame (il n'est pas appelé si le frame n'est pas ajouté) : utiliser self.renderer.time pour attendre jusqu'à l'instant d'un mot, et self.add(camera.frame) pour que le zoom tourne. Animer plusieurs barres dans le même self.play quand la séquence est courte.
+
+Symboles : pancarte(texte) est limitée à 8 lettres (« VIE CHÈRE » serait coupé).

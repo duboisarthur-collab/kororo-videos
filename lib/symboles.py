@@ -682,6 +682,26 @@ def _ambulance(D, o):
         D.ell(x - 9, 70, x + 9, 88, N, False); D.ell(x - 4, 75, x + 4, 83, C["gris"], False)
 
 
+def _magasin(D, o):
+    """Petit commerce : vitrine, store rayé, porte."""
+    D.rect(10, 36, 90, 92, C["creme"], 3)
+    for i in range(5):
+        D.poly([(10 + i * 16, 22), (26 + i * 16, 22), (26 + i * 16, 40), (10 + i * 16, 40)],
+               C["rouge"] if i % 2 == 0 else W_)
+    D.rect(16, 50, 54, 80, C["ciel"], 2); D.rect(62, 50, 82, 92, C["brun"], 2)
+    D.line([(10, 22), (90, 22)], N, 4)
+
+
+def _colombe(D, o):
+    """Oiseau blanc stylisé avec un rameau (dialogue, paix)."""
+    D.ell(22, 40, 78, 72, W_); D.ell(60, 30, 86, 54, W_)
+    D.poly([(30, 48), (52, 12), (60, 46)], W_)
+    D.poly([(84, 40), (96, 44), (84, 47)], C["orange"])
+    D.ell(72, 37, 77, 42, N)
+    D.poly([(22, 56), (4, 48), (8, 66)], W_)
+    D.line([(80, 52), (70, 80)], C["vert"], 4); D.ell(64, 62, 76, 70, C["vert"]); D.ell(70, 72, 82, 80, C["vert"])
+
+
 DESSINS = dict(gelule=_gelule, dent=_dent, ambulance=_ambulance, panneau_solaire=_panneau_solaire, soleil=_soleil, telephone=_telephone, voiture=_voiture, peage=_peage,
                panneau_autoroute=_panneau_autoroute, radiateur=_radiateur, tasse=_tasse, clap=_clap, ticket=_ticket, marteau=_marteau, carotte=_carotte,
                parchemin=_parchemin, livre=_livre, plume=_plume, calendrier=_calendrier, horloge=_horloge,
@@ -699,7 +719,7 @@ DESSINS = dict(gelule=_gelule, dent=_dent, ambulance=_ambulance, panneau_solaire
                pancarte=_pancarte, constitution=_constitution, micro=_micro, gerbe=_gerbe, bougie=_bougie,
                drapeau=_drapeau, porte=_porte, retraite=_retraite, graphique_baisse=_graphique_baisse,
                carte_presse=_carte_presse,
-               bouclier=_bouclier, croix=_croix, graphique_hausse=_graphique_hausse)
+               magasin=_magasin, colombe=_colombe, bouclier=_bouclier, croix=_croix, graphique_hausse=_graphique_hausse)
 NOMS = sorted(DESSINS)
 
 
