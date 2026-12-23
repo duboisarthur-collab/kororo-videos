@@ -43,7 +43,7 @@ séquence + image d'aperçu + rendu). Mettre des espaces insécables dans
   carte_france, calendrier(jour, mois), horloge, sablier, loupe, silhouette, journal(titre), bouclier (enfant protégé),
   croix (refus), graphique_hausse, clap et ticket(texte) (cinéma), marteau (travaux), carotte (blague), tasse (café),
   telephone (réseaux sociaux), voiture, peage (barrière), panneau_autoroute, radiateur (logement mal isolé),
-  panneau_solaire, soleil, gelule (médicament), dent (dentiste), ambulance (transport sanitaire), magasin (commerces), colombe (dialogue, diplomatie)...
+  panneau_solaire, soleil, gelule (médicament), dent (dentiste), ambulance (transport sanitaire), magasin (commerces), colombe (dialogue, diplomatie), eglise, sapin (Noël, marchés de Noël), feu_artifice (Nouvel An), soldat (Sentinelle)...
   document_tampon : texte limité à 6 lettres.
 
 ## mise_en_page.py
